@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: custom-stop-signal
+  labels:
+    app: custom-stop-signal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: custom-stop-signal
+  template:
+    metadata:
+      labels:
+        app: custom-stop-signal
+    spec:
+      containers:
+        - name: app
+          image: custom-stop-signal:1
+          imagePullPolicy: Never # Pull from local Docker cache
+          ports:
+            - containerPort: 8080
