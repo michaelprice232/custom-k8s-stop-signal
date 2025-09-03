@@ -8,6 +8,12 @@ This must be supported by the container runtime, which is the case for `Containe
 
 FYI this functionality will be [natively supported](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination-stop-signals) in K8s once the `ContainerStopSignals` feature gate is enabled (currently in alpha as of v1.33).
 
+```dockerfile
+# Dockerfile: Send a SIGUSR1 rather than SIGTERM to the container on shutdown
+STOPSIGNAL SIGUSR1
+```
+
+
 ## Run
 
 Using a Docker Desktop Kubeadm cluster (or similar) we can utilise the local Docker build cache (imagePullPolicy = Never):
